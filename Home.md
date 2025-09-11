@@ -1,5 +1,37 @@
 ### Nginx
-```php
+```nginx
+server {
+    gzip on;
+    gzip_types      text/plain application/xml;
+    gzip_proxied    no-cache no-store private expired auth;
+    gzip_min_length 1000;
+}
+server {
+     listen 80;
+     listen [::]:80;
+     #server_name portfolio.iwebitechnology.xyz *.portfolio.iwebitechnology.xyz;
+     return 301 https://portfolio.iwebitechnology.xyz$request_uri;
+}
+server {
+     listen 443 ssl;
+
+     server_name portfolio.iwebitechnology.xyz *.portfolio.iwebitechnology.xyz;
+     #server_name iwebitechnology.xyz *.iwebitechnology.xyz;
+
+     root /var/www/html/wp_portfolio;
+     index index.php index.html;
+
+     access_log /var/log/nginx/wpportfolio_access.log;
+     error_log  /var/log/nginx/wpportfolio_error.log debug;
+
+     #RSA certificate
+     #ssl_certificate /etc/letsencrypt/live/portfolio.iwebitechnology.xyz/fullchain.pem;
+     #ssl_certificate_key /etc/letsencrypt/live/portfolio.iwebitechnology.xyz/privkey.pem;
+     #include /etc/letsencrypt/options-ssl-nginx.conf;
+
+     ssl_certificate /etc/cloudflare_ssl/cert.pem;
+     ssl_certificate_key /etc/cloudflare_ssl/key.pem;
+}
 ```
 ### Include Css/Js
 ```php
