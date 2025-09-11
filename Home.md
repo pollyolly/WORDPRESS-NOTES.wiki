@@ -31,6 +31,25 @@ server {
 
      ssl_certificate /etc/cloudflare_ssl/cert.pem;
      ssl_certificate_key /etc/cloudflare_ssl/key.pem;
+
+     location = /favicon.ico {
+           log_not_found off;
+           access_log off;
+     }
+     location = /robots.txt {
+           allow all;
+           log_not_found off;
+           access_log off;
+      }
+      location ~ \.php$ {
+           #fastcgi_split_path_info ^(/wp_hotel_booking)(/.*)$; #subdirectory
+           #NOTE: You should have "cgi.fix_pathinfo = 0;" in php.ini
+           include fastcgi_params;
+           fastcgi_intercept_errors on;
+           #fastcgi_pass 127.0.0.1:9000; #Homebrew php-fpm
+           fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+           fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
+      }
 }
 ```
 ### Include Css/Js
