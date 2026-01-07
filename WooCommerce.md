@@ -1,4 +1,4 @@
-* Website not displaying public 
+### Website not displaying public 
 
 Make Site Visibility Public
 ```
