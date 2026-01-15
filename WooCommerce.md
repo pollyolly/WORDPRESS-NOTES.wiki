@@ -7,3 +7,7 @@ WooCommerce -> Settings -> Live
 ```
 Swfitlite -> Clear All Cache
 ```
+### WooCommerce Migration
+```
+
+```
